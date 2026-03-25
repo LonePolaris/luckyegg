@@ -1,0 +1,23 @@
+FILE: Microsoft_Excel_Worksheet1.xlsx
+SHEET: cn3fxB
+遮挡物 | 玩家需要消耗活动道具挪走的东西，挪走后可能为空也可能有金蛋。
+金蛋 | 每一关玩家需要收集的内容，收集完一关里面的所有金蛋进入下一关。
+彩蛋 | 特殊金蛋，有特殊的触发逻辑。
+触发彩蛋后，会挪走当前关卡剩余的所有遮挡物。
+
+FILE: Microsoft_Excel_Worksheet2.xlsx
+SHEET: mgwqTi
+活动id | 活动时间戳=活动总表出现日期+持续时间 | 活动名称 | 活动皮肤id | 活动消耗道具id=活动总表中活动道具id | 关卡配置id | 开始出现彩蛋的关卡id
+
+FILE: Microsoft_Excel_Worksheet3.xlsx
+SHEET: dH7JER
+关卡配置id | 关卡id | 本关卡 | 隐藏的金蛋数 | 关卡奖励 | 本关彩蛋配置id
+ | 1 | 5 | 3 |  | 
+ | 2 | 6 | 3 |  | 
+ | 3 | 7 | 4 |  | 
+ | 4 | 8 | 4 |  | 
+ | 5 | 9 | 5 |  | 
+
+FILE: Microsoft_Excel_Worksheet4.xlsx
+SHEET: v26PDR
+彩蛋概率配置id | 玩家找到的第X个金蛋 | 该金蛋变为彩蛋的概率

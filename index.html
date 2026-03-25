@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>砸金蛋</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="backdrop-orb orb-left"></div>
+  <div class="backdrop-orb orb-right"></div>
+
+  <div id="toastLayer" class="toast-layer" aria-live="polite"></div>
+
+  <div id="startScreen" class="screen-overlay">
+    <div class="screen-card start-card">
+      <p class="eyebrow">活动入口</p>
+      <h1 id="startTitle">砸金蛋</h1>
+      <p id="startDescription" class="screen-copy"></p>
+
+      <div class="feature-list">
+        <article>
+          <span>规则</span>
+          <strong>9 宫格闯关</strong>
+          <p>每关最多 9 个遮挡物，只有遮挡物下才可能有金蛋。</p>
+        </article>
+        <article>
+          <span>彩蛋</span>
+          <strong>概率清场</strong>
+          <p id="startEasterEggDescription"></p>
+        </article>
+        <article>
+          <span>奖励</span>
+          <strong>积分 + 道具回补</strong>
+          <p>每关立即结算奖励，越后面的关卡回报越高。</p>
+        </article>
+      </div>
+
+      <div class="timeline-block">
+        <div class="timeline-header">
+          <h2>关卡路线</h2>
+          <span id="timelineSummary">-</span>
+        </div>
+        <ol id="startLevelList" class="level-timeline"></ol>
+      </div>
+
+      <div class="screen-actions">
+        <button id="startButton" class="primary-button">开始活动</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow" id="heroEyebrow">活动玩法原型</p>
+        <h1 id="heroTitle">砸金蛋</h1>
+        <p id="heroDescription" class="hero-copy"></p>
+      </div>
+      <div class="hero-actions">
+        <button id="restartButton" class="secondary-button">重新开始</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel status-panel">
+        <div class="stats-grid">
+          <article class="stat-card highlight">
+            <span>当前关卡</span>
+            <strong id="levelText">1 / 1</strong>
+          </article>
+          <article class="stat-card">
+            <span>剩余金蛋</span>
+            <strong id="remainingEggsText">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>活动道具</span>
+            <strong id="toolsText">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>累计积分</span>
+            <strong id="scoreText">0</strong>
+          </article>
+        </div>
+
+        <div class="progress-strip">
+          <div class="progress-copy">
+            <span>活动进度</span>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="level-summary">
+          <div>
+            <p class="summary-label">本关配置</p>
+            <p id="levelConfigText" class="summary-value">-</p>
+          </div>
+          <div>
+            <p class="summary-label">彩蛋规则</p>
+            <p id="easterEggRuleText" class="summary-value">-</p>
+          </div>
+          <div>
+            <p class="summary-label">本关奖励</p>
+            <p id="rewardText" class="summary-value">-</p>
+          </div>
+          <div>
+            <p class="summary-label">当前状态</p>
+            <p id="statusText" class="summary-value">待开始</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel board-panel">
+        <div class="board-header">
+          <div>
+            <h2 id="boardTitle">第 1 关</h2>
+            <p id="boardHint">点击遮挡物开始找金蛋。</p>
+          </div>
+          <div class="board-badges">
+            <span id="levelNameBadge" class="badge">-</span>
+            <span id="streakBadge" class="badge badge-accent">连胜 0</span>
+          </div>
+        </div>
+        <div id="board" class="board" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel side-panel">
+        <section class="milestone-block">
+          <div class="panel-header">
+            <h2>关卡进度</h2>
+          </div>
+          <ol id="levelList" class="level-list"></ol>
+        </section>
+
+        <section class="log-panel">
+          <div class="log-header">
+            <h2>事件记录</h2>
+            <button id="clearLogButton" class="ghost-button">清空记录</button>
+          </div>
+          <ul id="logList" class="log-list"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <p class="eyebrow">关卡结算</p>
+      <h2 id="modalTitle">完成关卡</h2>
+      <p id="modalBody" class="modal-body"></p>
+      <button id="modalActionButton" class="primary-button">继续</button>
+    </div>
+  </div>
+
+  <div id="finishScreen" class="screen-overlay hidden">
+    <div class="screen-card finish-card">
+      <p class="eyebrow">活动结算</p>
+      <h2 id="finishTitle">活动完成</h2>
+      <p id="finishDescription" class="screen-copy"></p>
+
+      <div class="finish-stats">
+        <article>
+          <span>最终积分</span>
+          <strong id="finishScore">0</strong>
+        </article>
+        <article>
+          <span>收集金蛋</span>
+          <strong id="finishEggs">0</strong>
+        </article>
+        <article>
+          <span>剩余道具</span>
+          <strong id="finishTools">0</strong>
+        </article>
+        <article>
+          <span>彩蛋次数</span>
+          <strong id="finishEasterEggs">0</strong>
+        </article>
+      </div>
+
+      <div class="finish-rank">
+        <span>本次评价</span>
+        <strong id="finishRank">S</strong>
+        <p id="finishSummary"></p>
+      </div>
+
+      <div class="screen-actions">
+        <button id="playAgainButton" class="primary-button">再玩一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
